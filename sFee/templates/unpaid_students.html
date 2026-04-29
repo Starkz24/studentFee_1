@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Fee Unpaid Students</title>
+
+</head>
+
+<body>
+
+<a href="{% url 'add_student' %}">
+    Add student
+</a> |
+
+<a href="{% url 'unpaid_students' %}">
+    Unpaid students
+</a> |
+
+<a href="{% url 'delete_unpaid' %}">
+    Delete unpaid students
+</a>
+
+<h1>Students Who Have Not Paid Exam Fee</h1>
+
+<table border="1">
+
+    <tr>
+
+        <th>USN</th>
+
+        <th>Name</th>
+
+        <th>Semester</th>
+
+        <th>Exam Fee</th>
+
+    </tr>
+
+    {% for s in students %}
+
+    <tr>
+
+        <td>{{ s.usn }}</td>
+
+        <td>{{ s.name }}</td>
+
+        <td>{{ s.semester }}</td>
+
+        <td>{{ s.exam_fee }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="{% url 'add_student' %}">
+    Back to add student
+</a>
+
+</body>
+
+</html>
